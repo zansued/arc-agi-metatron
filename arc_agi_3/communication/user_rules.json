@@ -1,0 +1,40 @@
+{
+  "test_criteria": {
+    "tn36": {
+      "unique_states": "> 0",
+      "expected_approx": 69
+    },
+    "sp80": {
+      "unique_states": "> 0",
+      "expected_approx": 60
+    },
+    "archive_size": "> 0",
+    "action6_attempts": "registered",
+    "crashes_limit": 0
+  },
+  "sentinels": [
+    "tn36",
+    "su15",
+    "ft09",
+    "lp85",
+    "sp80",
+    "m0r0"
+  ],
+  "promotion_criteria": {
+    "crashes": 0,
+    "tn36": 69,
+    "su15": 69,
+    "ft09": 34,
+    "lp85": 15,
+    "sp80": 60,
+    "m0r0": 165
+  },
+  "release_rules": {
+    "v10_final": "intocada",
+    "v11_promotion_limit": "só avança se superar os limites de benchmark do benchmark 25"
+  },
+  "exceptions_handling": {
+    "states_zero_reason": "Se unique_states vier 0 de novo, o problema está no harness lendo a chave errada. Validar se o dict usa exatamente: unique_states, archive_size, zero_delta_rate, levels_completed e se o runner escreve no CSV.",
+    "heuristic_error_handling": "Se der erro de heurística visual (ex: scipy.ndimage), fazer fallback para grid ou trocar find_small_component_center() por flood-fill puro. A v11 nunca deve quebrar por causa de heurística visual."
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "status": "AUTHENTICATED",
+  "updated_at": "2026-06-05",
+  "auth_locations": [
+    "local ~/.kaggle/access_token",
+    "vps /root/.kaggle/access_token",
+    "agent-zero container /root/.kaggle/access_token"
+  ],
+  "competitions": [
+    {
+      "slug": "arc-prize-2026-arc-agi-3",
+      "url": "https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-3",
+      "deadline": "2026-11-02 23:59:00",
+      "reward": "850,000 USD",
+      "entered": true,
+      "role_in_rapid_agent": "proof engine and benchmark evidence",
+      "files_observed": [
+        "ARC-AGI-3-Agents/.env.example",
+        "ARC-AGI-3-Agents repository files"
+      ]
+    },
+    {
+      "slug": "arc-prize-2026-arc-agi-2",
+      "url": "https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-2",
+      "deadline": "2026-11-02 23:59:00",
+      "reward": "700,000 USD",
+      "entered": true,
+      "role_in_rapid_agent": "offline training/evaluation corpus for causal planner validation",
+      "files_observed": [
+        "arc-agi_training_challenges.json",
+        "arc-agi_training_solutions.json",
+        "arc-agi_evaluation_challenges.json",
+        "arc-agi_evaluation_solutions.json",
+        "arc-agi_test_challenges.json",
+        "sample_submission.json"
+      ]
+    },
+    {
+      "slug": "arc-prize-2026-paper-track",
+      "url": "https://www.kaggle.com/competitions/arc-prize-2026-paper-track",
+      "deadline": "2026-11-09 23:59:00",
+      "reward": "450,000 USD",
+      "entered": true,
+      "role_in_rapid_agent": "documentation and post-hackathon research narrative",
+      "files_observed": [
+        "NOTE.md"
+      ]
+    }
+  ],
+  "decision": "For Rapid Agent deadline 2026-06-11, keep the deliverable hybrid: Google Cloud Agent Builder + Gemini + Partner MCP frontend, with ARC/Kaggle as benchmark-backed proof engine."
+}

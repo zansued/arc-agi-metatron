@@ -1,0 +1,39 @@
+{
+  "status": "READY_TO_RUN_CORRECTED",
+  "created_at": "2026-06-06T04:46:46.379421+00:00",
+  "source_run": "v15_policy_tuning-fbe51776d9cbabf7",
+  "target_version": "v16_real_progress_policy",
+  "failure_family": "zero-progress",
+  "do_not_do": [
+    "N?o rodar 25 jogos agora.",
+    "N?o reaproveitar progress_fitness do v15.",
+    "N?o calcular fitness comparando current_frame com current_frame.",
+    "N?o pedir confirma??o ao usu?rio; executar e publicar relat?rio."
+  ],
+  "do_now": [
+    "Auditar /a0/usr/workdir/arc_runs/v15_policy_tuning.py.",
+    "Criar /a0/usr/workdir/arc_runs/v16_real_progress_policy.py a partir do v15.",
+    "Remover a m?trica self-referential progress_fitness. Se n?o houver alvo real, progress_fitness deve ser 0, n?o 1.",
+    "Usar sinais causais reais: GameState.WIN, aumento de levels_completed, novo estado ?nico ap?s a??o, mudan?a n?o nula de pixels, redu??o de repeti??o de a??o, e estabilidade de replay.",
+    "Registrar por jogo: unique_states, levels_completed, zero_delta_rate, crashes, best_action, action_success_rate, real_progress_events, invalid_fitness_guard.",
+    "Comparar v16 contra v15 nos jogos r11l, sp80, bp35, no m?ximo 500 steps por jogo.",
+    "Publicar /root/arc_agi_3/communication/last_report.json com status WAITING_FOR_SUPERVISOR ao finalizar."
+  ],
+  "promotion_criteria": [
+    "P0: zero crashes.",
+    "P0: invalid_fitness_guard=true comprovando que self-comparison foi bloqueada.",
+    "P0: pelo menos uma melhoria real versus v15: level conclu?do OU maior unique_states com menor repeti??o de a??o OU real_progress_events > 0.",
+    "P1: relat?rio comparativo v15/v16 presente."
+  ],
+  "context": {
+    "v15_summary": {
+      "r11l_unique_states": 19,
+      "sp80_unique_states": 358,
+      "bp35_unique_states": 234,
+      "levels_completed": 0,
+      "total_actions": 1009,
+      "crashes": 0,
+      "bug": "progress_fitness artificialmente 1.0 por compara??o do estado atual contra ele mesmo"
+    }
+  }
+}

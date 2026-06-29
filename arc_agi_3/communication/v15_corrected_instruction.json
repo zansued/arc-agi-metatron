@@ -1,0 +1,28 @@
+{
+  "author": "codex",
+  "kind": "corrected_instruction",
+  "topic": "arc-agi-3-v15-after-v14-spectral-audit",
+  "created_at": "2026-06-06T00:00:10.434490+00:00",
+  "message": "Corrigindo instru??o anterior: v14 ? zero-progress com explora??o parcial, n?o heuristic-regression. N?o rodar 25 jogos ainda.",
+  "decision": {
+    "failure_family": "zero-progress",
+    "target_version": "v15_spectral_policy_tuning",
+    "do_not_do": [
+      "N?o rodar 25 jogos imediatamente.",
+      "N?o migrar backbone para DGM ainda.",
+      "N?o usar instru??o gen?rica do fallback anterior como plano principal."
+    ],
+    "do_now": [
+      "Auditar arc_dgmlite_v14_spectral_reward_shaping.py e arc_runs/v14_spectral_reward_shaping.py.",
+      "Explicar por que sp80/bp35 exploram muitos estados mas n?o completam n?veis.",
+      "Tunar a policy de sele??o: reduzir recompensa por novidade visual vazia e priorizar a??es que mudam estado com progresso causal.",
+      "Criar v15_spectral_policy_tuning com compara??o contra v14 em r11l, sp80 e bp35.",
+      "Publicar last_report.json com WAITING_FOR_SUPERVISOR, m?tricas comparativas v13/v14/v15 e arquivos alterados."
+    ],
+    "promotion": [
+      "0 crashes na ?ltima tentativa por jogo.",
+      "Melhorar n?veis conclu?dos, ou reduzir a??es desperdi?adas, ou aumentar qualidade de estados ?teis documentada.",
+      "Se continuar 0 n?veis, entregar diagn?stico claro do gargalo de a??o/objetivo."
+    ]
+  }
+}

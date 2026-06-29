@@ -1,0 +1,113 @@
+{
+  "status": "PROCESSED_BY_SUPERVISOR",
+  "version": "v19_hybrid_router_short_bfs",
+  "benchmark": "arc-agi-3",
+  "created_at": "2026-06-06T14:36:10.137401+00:00",
+  "summary": {
+    "status": "NEEDS_AUDIT",
+    "score": 0.0,
+    "total_environments_completed": 0,
+    "total_environments": 3,
+    "total_levels_completed": 0,
+    "total_actions": 1500,
+    "total_unique_states": 446,
+    "max_unique_states": 207,
+    "crashes_latest_per_game": 0,
+    "promotion_status": "FAILED_P0_BUT_IMPROVED_EXPLORATION",
+    "invalid_fitness_guard_all": true,
+    "diagnosis": "v19 hybrid router short BFS is stable and improves over v18 on 3-game smoke (446 vs 123 states, 0 crashes), but still completes zero levels and remains below v14 spectral on sp80/bp35. Promote as ablation evidence only; next should be controller router selecting v10/v14 policies per game family."
+  },
+  "results": [
+    {
+      "game": "bp35",
+      "levels_completed": 0,
+      "unique_states": 178,
+      "zero_delta_rate": 0.0,
+      "crashes": 0,
+      "archive_size": 178,
+      "steps": 500,
+      "live_steps": 410,
+      "probe_steps": 90,
+      "probe_events": 4,
+      "probe_new_states": 16,
+      "probe_wins": 0,
+      "avg_spectral_reward": 0.0,
+      "max_spectral_reward": 0.0,
+      "spectral_weight": 0.0,
+      "best_action": "ACTION1",
+      "best_action_success_rate": 0.3585,
+      "invalid_fitness_guard": true,
+      "real_progress_events": 0
+    },
+    {
+      "game": "sp80",
+      "levels_completed": 0,
+      "unique_states": 207,
+      "zero_delta_rate": 0.0,
+      "crashes": 0,
+      "archive_size": 207,
+      "steps": 500,
+      "live_steps": 410,
+      "probe_steps": 90,
+      "probe_events": 4,
+      "probe_new_states": 24,
+      "probe_wins": 0,
+      "avg_spectral_reward": 0.0,
+      "max_spectral_reward": 0.0,
+      "spectral_weight": 0.0,
+      "best_action": "ACTION1",
+      "best_action_success_rate": 0.3902,
+      "invalid_fitness_guard": true,
+      "real_progress_events": 0
+    },
+    {
+      "game": "r11l",
+      "levels_completed": 0,
+      "unique_states": 61,
+      "zero_delta_rate": 0.0,
+      "crashes": 0,
+      "archive_size": 61,
+      "steps": 500,
+      "live_steps": 476,
+      "probe_steps": 24,
+      "probe_events": 4,
+      "probe_new_states": 0,
+      "probe_wins": 0,
+      "avg_spectral_reward": 0.0,
+      "max_spectral_reward": 0.0,
+      "spectral_weight": 0.0,
+      "best_action": "ACTION1",
+      "best_action_success_rate": 0.3739,
+      "invalid_fitness_guard": true,
+      "real_progress_events": 0
+    }
+  ],
+  "comparison": {
+    "v18_three_game_total_unique_states": 123,
+    "v19_three_game_total_unique_states": 446,
+    "v19_vs_v18": "improved exploration and maintained zero crashes",
+    "v19_vs_v14": "still weaker than v14 spectral on sp80/bp35",
+    "levels_completed": "still 0"
+  },
+  "strategic_decision": {
+    "next_version": "v20_controller_router",
+    "reason": "A single policy is not winning. Use per-game routing: v10 for ACTION6-fragile games, v14 spectral for exploration-dominant games, v19 short probes only as diagnostic support.",
+    "note": "User-facing older proposal called this v15_controller_router, but current executed lineage is already v19; use v20_controller_router to avoid overwriting history."
+  },
+  "artifacts": {
+    "script": "/var/lib/docker/volumes/agent-zero_agentzero_usr/_data/workdir/arc_runs/v19_hybrid_router_short_bfs.py",
+    "summary_csv": "/a0/usr/workdir/arc_runs/summary_v19.csv",
+    "jsonl": [
+      "/a0/usr/workdir/arc_runs/v19_hybrid_router_short_bfs_bp35.jsonl",
+      "/a0/usr/workdir/arc_runs/v19_hybrid_router_short_bfs_sp80.jsonl",
+      "/a0/usr/workdir/arc_runs/v19_hybrid_router_short_bfs_r11l.jsonl"
+    ]
+  },
+  "orchestration": {
+    "run_key": "v19_hybrid_router_short_bfs-07b730db6423f8b9",
+    "failure_family": "zero-progress",
+    "failure_signature": "d7ba8e2c556feb5c588da77497377b25f31122ede28d100767c24f6805918079",
+    "similar_case_count": 3,
+    "processed_at": "2026-06-06T14:36:51.925317+00:00"
+  }
+}

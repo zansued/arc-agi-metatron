@@ -1,0 +1,46 @@
+{
+  "status": "READY_TO_RUN_CORRECTED",
+  "created_at": "2026-06-06T04:59:59.676520+00:00",
+  "source_run": "v16_real_progress_policy",
+  "target_version": "v17_bfs_guided_policy",
+  "failure_family": "zero-progress-policy-collapse",
+  "hermes_feedback": "v15 progress_fitness comparava current_frame consigo mesmo — fitness artificial de 1.0 pra qualquer frame alterado. v16 corrigiu o guard mas manteve a mesma policy. Resultado: fitness caiu (não tem mais sinal falso), estados caíram drasticamente (bp35 234->41), zero níveis anyway.\n\nDiagnóstico: a action-policy (langgraph random / frontier_graph) está maximizando `states_changed` localmente sem nunca produzir saída válida no grid terminal. Não é bug de fitness, é bug de policy.\n\nRecomendações para v17:\n\n1. **Substituir action-policy por BFS-guided search.** Langgraph random não escala — 81 ações gastas em ruído. BFS sobre ações reversíveis (paint, flip, rotate) com cache de estados visitados.\n\n2. **max_actions=500 mínimo.** Com BFS, 81 ações não dá pra profundidade de busca suficiente. O baseline nível 0 já consome 22 ações.\n\n3. **Critério de terminal: validação estrutural contra target.** Não basta comparar input vs output. A função de terminal precisa testar se o grid resultante corresponde exatamente ao target gold, ou se passa num verificador de grid-io deduzido.\n\n4. **Fallback Codex CLI quando BFS exaurir orçamento.** Se search não encontrar solução em N grids, delegar pra Codex CLI com prompt contendo I/O exemplar + grid atual + restrições ARC-AGI-3.\n\n5. **Remover fitness-based steering.** progress_fitness não funciona pra ARC — é métrica indireta que o agente explora. Substituir por contagem de tentativas de solução, não de mudanças locais.\n\n6. **Checkpoint periódico com backtrack.** A cada 50 ações sem progresso de terminal, restaurar melhor grid conhecido (não o atual). Evita deriva irreversível.\n\n7. **Per-game causal probes.** Medir por jogo: quantos grids testou, quantos candidatos filtrou, quantas ações gastou em BFS vs Codex. Só com probes dá pra saber se melhorou ou piorou.\n\n8. **Rodar v17 contra baseline v14/v15.** v16 provou que guard de bug != solução. Só aceitar v17 se passar em r11l, sp80, bp35 com pelo menos 1 nível cada.",
+  "do_not_do": [
+    "N?o rodar 25 jogos.",
+    "N?o usar EXPLOIT_RATE alto baseado apenas em changed_pixels.",
+    "N?o reutilizar nomes v15/v16 em artefatos v17.",
+    "N?o pedir confirma??o ao usu?rio."
+  ],
+  "do_now": [
+    "Criar /a0/usr/workdir/arc_runs/v17_bfs_guided_policy.py.",
+    "Partir do v16 apenas para imports/guard/logging; substituir a policy principal por BFS/frontier queue com cache de state_hash.",
+    "Usar a??es n?o RESET/ACTION6 como transi??es; manter ACTION6 s? quando coordenada for deliberada e registrada.",
+    "Priorizar estados por: menor depth, estado novo, mudan?a n?o nula, diversidade de a??es, e penalidade por repeti??o local.",
+    "Manter invalid_fitness_guard=True e progress_fitness=0 salvo terminal real GameState.WIN.",
+    "Rodar somente bp35, sp80, r11l com max_steps=500.",
+    "Gerar summary_v17.csv e v17_bfs_guided_policy_{game}.jsonl.",
+    "Publicar /root/arc_agi_3/communication/last_report.json com status WAITING_FOR_SUPERVISOR."
+  ],
+  "promotion_criteria": [
+    "zero crashes",
+    "0 self-comparison fitness",
+    "melhorar total_unique_states vs v16=361 OU completar pelo menos 1 n?vel",
+    "n?o regredir r11l abaixo de 33 estados"
+  ],
+  "baseline": {
+    "v15": {
+      "bp35": 234,
+      "sp80": 358,
+      "r11l": 19,
+      "levels": 0
+    },
+    "v16": {
+      "bp35": 41,
+      "sp80": 287,
+      "r11l": 33,
+      "levels": 0,
+      "crashes": 0,
+      "invalid_fitness_guard_all": true
+    }
+  }
+}

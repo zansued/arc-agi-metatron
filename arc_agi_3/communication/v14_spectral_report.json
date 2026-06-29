@@ -1,0 +1,186 @@
+{
+  "status": "WAITING_FOR_SUPERVISOR",
+  "version": "v14_spectral_reward_shaping",
+  "benchmark": "arc-agi-3",
+  "agent": "arc_dgmlite_v14_spectral_reward_shaping",
+  "created_at": "2026-06-05T23:55:15.807117+00:00",
+  "source": "agent-zero-artifacts",
+  "files_changed_or_created": [
+    "/a0/usr/workdir/arc_dgmlite_v14_spectral_reward_shaping.py",
+    "/a0/usr/workdir/arc_runs/v14_spectral_reward_shaping.py",
+    "/a0/usr/workdir/arc_runs/summary_v14.csv",
+    "/a0/usr/workdir/arc_runs/v14_spectral_bp35.jsonl",
+    "/a0/usr/workdir/arc_runs/v14_spectral_r11l.jsonl",
+    "/a0/usr/workdir/arc_runs/v14_spectral_sp80.jsonl",
+    "/a0/usr/workdir/arc_runs/v14_spectral_tn36.jsonl",
+    "/a0/usr/workdir/arc_runs/v14_spectral_vc33.jsonl"
+  ],
+  "games": [
+    "r11l",
+    "tn36",
+    "bp35",
+    "vc33",
+    "sp80"
+  ],
+  "summary": {
+    "status": "NEEDS_AUDIT",
+    "score": 0.0,
+    "total_environments_completed": 0,
+    "total_environments": 5,
+    "total_levels_completed": 0,
+    "total_levels": null,
+    "total_actions": 859,
+    "total_unique_states": 370,
+    "max_unique_states": 249,
+    "crashes_latest_per_game": 0,
+    "crashes_all_attempts": 1,
+    "avg_spectral_reward": 7.5748,
+    "promotion_status": "FAILED_P0"
+  },
+  "metrics": {
+    "r11l": {
+      "levels_completed": 0,
+      "unique_states": 9,
+      "zero_delta_rate": 0.0,
+      "crashes": 0,
+      "archive_size": 9,
+      "steps": 40,
+      "avg_spectral_reward": 4.9554,
+      "max_spectral_reward": 5.3349
+    },
+    "tn36": {
+      "levels_completed": 0,
+      "unique_states": 1,
+      "zero_delta_rate": 1.0,
+      "crashes": 0,
+      "archive_size": 1,
+      "steps": 21,
+      "avg_spectral_reward": 5.5634,
+      "max_spectral_reward": 5.5634
+    },
+    "bp35": {
+      "levels_completed": 0,
+      "unique_states": 110,
+      "zero_delta_rate": 0.0,
+      "crashes": 0,
+      "archive_size": 110,
+      "steps": 277,
+      "avg_spectral_reward": 11.8247,
+      "max_spectral_reward": 20.0676
+    },
+    "vc33": {
+      "levels_completed": 0,
+      "unique_states": 1,
+      "zero_delta_rate": 1.0,
+      "crashes": 0,
+      "archive_size": 1,
+      "steps": 21,
+      "avg_spectral_reward": 6.1465,
+      "max_spectral_reward": 6.1465
+    },
+    "sp80": {
+      "levels_completed": 0,
+      "unique_states": 249,
+      "zero_delta_rate": 0.0,
+      "crashes": 0,
+      "archive_size": 249,
+      "steps": 500,
+      "avg_spectral_reward": 9.3838,
+      "max_spectral_reward": 10.4536
+    }
+  },
+  "attempt_rows": [
+    {
+      "game": "r11l",
+      "levels_completed": "0",
+      "unique_states": "0",
+      "zero_delta_rate": "0.0",
+      "crashes": "1",
+      "archive_size": "0",
+      "steps": "0",
+      "avg_spectral_reward": "0.0",
+      "max_spectral_reward": "0.0",
+      "spectral_weight": "1.0"
+    },
+    {
+      "game": "r11l",
+      "levels_completed": "0",
+      "unique_states": "13",
+      "zero_delta_rate": "0.0",
+      "crashes": "0",
+      "archive_size": "13",
+      "steps": "19",
+      "avg_spectral_reward": "4.9456",
+      "max_spectral_reward": "5.4901",
+      "spectral_weight": "1.0"
+    },
+    {
+      "game": "tn36",
+      "levels_completed": "0",
+      "unique_states": "1",
+      "zero_delta_rate": "1.0",
+      "crashes": "0",
+      "archive_size": "1",
+      "steps": "21",
+      "avg_spectral_reward": "5.5634",
+      "max_spectral_reward": "5.5634",
+      "spectral_weight": "1.0"
+    },
+    {
+      "game": "bp35",
+      "levels_completed": "0",
+      "unique_states": "110",
+      "zero_delta_rate": "0.0",
+      "crashes": "0",
+      "archive_size": "110",
+      "steps": "277",
+      "avg_spectral_reward": "11.8247",
+      "max_spectral_reward": "20.0676",
+      "spectral_weight": "1.0"
+    },
+    {
+      "game": "vc33",
+      "levels_completed": "0",
+      "unique_states": "1",
+      "zero_delta_rate": "1.0",
+      "crashes": "0",
+      "archive_size": "1",
+      "steps": "21",
+      "avg_spectral_reward": "6.1465",
+      "max_spectral_reward": "6.1465",
+      "spectral_weight": "1.0"
+    },
+    {
+      "game": "sp80",
+      "levels_completed": "0",
+      "unique_states": "249",
+      "zero_delta_rate": "0.0",
+      "crashes": "0",
+      "archive_size": "249",
+      "steps": "500",
+      "avg_spectral_reward": "9.3838",
+      "max_spectral_reward": "10.4536",
+      "spectral_weight": "1.0"
+    },
+    {
+      "game": "r11l",
+      "levels_completed": "0",
+      "unique_states": "9",
+      "zero_delta_rate": "0.0",
+      "crashes": "0",
+      "archive_size": "9",
+      "steps": "40",
+      "avg_spectral_reward": "4.9554",
+      "max_spectral_reward": "5.3349",
+      "spectral_weight": "1.0"
+    }
+  ],
+  "observations": [
+    "Agent Zero implemented v14 spectral reward shaping but did not publish last_report.json automatically.",
+    "Latest per-game runs have zero levels completed across 5 games.",
+    "Exploration increased materially on sp80 and bp35, but did not translate into level completion.",
+    "Initial r11l attempt had one crash in summary_v14.csv; latest r11l row completed without crash.",
+    "Do not run all 25 games until Hermes/Codex audits whether reward shaping is selecting useful states or just high-novelty noise."
+  ],
+  "next_question_for_hermes": "Should v15 tune spectral reward weights/action policy, add goal-conditioned causal planner, or escalate DGM backbone after this v14 evidence?"
+}

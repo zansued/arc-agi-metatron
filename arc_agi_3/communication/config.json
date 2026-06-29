@@ -1,0 +1,15 @@
+{
+  "whatsapp_instance": "metatron",
+  "whatsapp_target_number": "5511999999999",
+  "evolution_api_key": "DHddV2nCIe/oldFWdhPpMRbSMmhKVR0s",
+  "evolution_server_url": "https://evolution.techstorebrasil.com",
+  "hermes_api_url": "http://127.0.0.1:8642",
+  "hermes_api_key": "96313a7c3625cb6762d3d81056bd4fd156d529fdc2600fa39f6569f54b2008f2",
+  "arc_repository_path": "/root/arc_agi_3/ARC-AGI-3-Agents",
+  "supabase_url": "http://127.0.0.1:8000",
+  "supabase_service_role_key": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyAgCiAgICAicm9sZSI6ICJzZXJ2aWNlX3JvbGUiLAogICAgImlzcyI6ICJzdXBhYmFzZS1kZW1vIiwKICAgICJpYXQiOiAxNjQxNzY5MjAwLAogICAgImV4cCI6IDE3OTk1MzU2MDAKfQ.DaYlNEoUrrEn2Ig7tqibS-PHK5vgusbcbo7X36XVt4Q",
+  "neo4j_url": "http://127.0.0.1:7474",
+  "neo4j_user": "neo4j",
+  "neo4j_password": "Neo4jSenhaSegura123!",
+  "neo4j_database": "neo4j"
+}

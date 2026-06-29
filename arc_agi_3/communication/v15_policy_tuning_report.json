@@ -1,0 +1,99 @@
+{
+  "status": "WAITING_FOR_SUPERVISOR",
+  "version": "v15_policy_tuning",
+  "benchmark": "arc-agi-3",
+  "created_at": "2026-06-06T04:44:17.980675+00:00",
+  "summary": {
+    "status": "NEEDS_AUDIT",
+    "score": 0.0,
+    "total_environments_completed": 0,
+    "total_environments": 3,
+    "total_levels_completed": 0,
+    "total_actions": 1009,
+    "total_unique_states": 611,
+    "max_unique_states": 358,
+    "crashes_latest_per_game": 0,
+    "avg_spectral_reward": 8.6731,
+    "promotion_status": "FAILED_P0",
+    "diagnosis": "v15 increased exploration but completed zero levels; progress_fitness is invalid because it compares current_frame against itself, producing artificial 1.0 fitness for changed states.",
+    "next_recommendation": "v16 must replace self-referential progress_fitness with real target/transition progress, add per-game causal progress probes, and compare against v14/v15 on r11l, sp80, bp35 before any 25-game run."
+  },
+  "results": [
+    {
+      "game": "bp35",
+      "levels_completed": 0,
+      "unique_states": 234,
+      "zero_delta_rate": 0.0,
+      "crashes": 0,
+      "archive_size": 234,
+      "steps": 425,
+      "avg_spectral_reward": 11.5011,
+      "max_spectral_reward": 19.6624,
+      "spectral_weight": 0.5,
+      "best_action": "ACTION7",
+      "best_action_success_rate": 0.9565217391304348,
+      "avg_progress_fitness": 1.0
+    },
+    {
+      "game": "sp80",
+      "levels_completed": 0,
+      "unique_states": 358,
+      "zero_delta_rate": 0.0,
+      "crashes": 0,
+      "archive_size": 358,
+      "steps": 500,
+      "avg_spectral_reward": 9.6082,
+      "max_spectral_reward": 11.0568,
+      "spectral_weight": 0.5,
+      "best_action": "unknown",
+      "best_action_success_rate": 0.0,
+      "avg_progress_fitness": 1.0
+    },
+    {
+      "game": "r11l",
+      "levels_completed": 0,
+      "unique_states": 19,
+      "zero_delta_rate": 0.0,
+      "crashes": 0,
+      "archive_size": 19,
+      "steps": 84,
+      "avg_spectral_reward": 4.9101,
+      "max_spectral_reward": 5.6809,
+      "spectral_weight": 0.5,
+      "best_action": "ACTION7",
+      "best_action_success_rate": 0.9807692307692307,
+      "avg_progress_fitness": 1.0
+    }
+  ],
+  "artifacts": {
+    "agent_zero_script": "/a0/usr/workdir/arc_runs/v15_policy_tuning.py",
+    "summary_csv": "/a0/usr/workdir/arc_runs/summary_v15.csv",
+    "jsonl": [
+      "/a0/usr/workdir/arc_runs/v15_policy_tuning_bp35.jsonl",
+      "/a0/usr/workdir/arc_runs/v15_policy_tuning_sp80.jsonl",
+      "/a0/usr/workdir/arc_runs/v15_policy_tuning_r11l.jsonl"
+    ]
+  },
+  "audit_findings": [
+    {
+      "severity": "P0",
+      "finding": "No level completed in r11l, sp80, or bp35."
+    },
+    {
+      "severity": "P0",
+      "finding": "progress_fitness is self-referential and always reports 1.0 for changed states, so policy selection is optimizing a false signal."
+    },
+    {
+      "severity": "P1",
+      "finding": "sp80 and bp35 exploration increased, but without causal terminal-progress signal this is still broad random exploration."
+    },
+    {
+      "severity": "P1",
+      "finding": "Agent Zero generated benchmark artifacts but did not publish last_report.json automatically; supervisor had to consolidate the report."
+    }
+  ],
+  "promotion_criteria": {
+    "minimum": "At least one level completed in r11l/sp80/bp35 or demonstrable monotonic real target-distance improvement.",
+    "regression_guard": "No crashes and no self-referential fitness metrics."
+  }
+}

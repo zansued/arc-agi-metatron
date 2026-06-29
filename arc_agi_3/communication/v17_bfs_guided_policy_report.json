@@ -1,0 +1,95 @@
+{
+  "status": "WAITING_FOR_SUPERVISOR",
+  "version": "v17_bfs_guided_policy",
+  "benchmark": "arc-agi-3",
+  "created_at": "2026-06-06T13:26:05.425107+00:00",
+  "summary": {
+    "status": "RUNTIME_ERROR_NEEDS_FIX",
+    "score": 0.0,
+    "total_environments_completed": 0,
+    "total_environments": 3,
+    "total_levels_completed": 0,
+    "total_actions": 3,
+    "total_unique_states": 3,
+    "max_unique_states": 1,
+    "crashes_latest_per_game": 18,
+    "promotion_status": "FAILED_P0_RUNTIME",
+    "diagnosis": "v17 BFS used wrapper.load_state(), but LocalEnvironmentWrapper has no load_state. BFS must replay action sequences from reset instead of restoring arbitrary frames."
+  },
+  "results": [
+    {
+      "game": "bp35",
+      "levels_completed": 0,
+      "unique_states": 1,
+      "zero_delta_rate": 0.0,
+      "crashes": 6,
+      "archive_size": 1,
+      "steps": 1,
+      "avg_spectral_reward": 0.0,
+      "max_spectral_reward": 0.0,
+      "spectral_weight": 0.0,
+      "best_action": "ACTION1",
+      "best_action_success_rate": 0.1667,
+      "invalid_fitness_guard": true
+    },
+    {
+      "game": "sp80",
+      "levels_completed": 0,
+      "unique_states": 1,
+      "zero_delta_rate": 0.0,
+      "crashes": 6,
+      "archive_size": 1,
+      "steps": 1,
+      "avg_spectral_reward": 0.0,
+      "max_spectral_reward": 0.0,
+      "spectral_weight": 0.0,
+      "best_action": "ACTION1",
+      "best_action_success_rate": 0.1667,
+      "invalid_fitness_guard": true
+    },
+    {
+      "game": "r11l",
+      "levels_completed": 0,
+      "unique_states": 1,
+      "zero_delta_rate": 0.0,
+      "crashes": 6,
+      "archive_size": 1,
+      "steps": 1,
+      "avg_spectral_reward": 0.0,
+      "max_spectral_reward": 0.0,
+      "spectral_weight": 0.0,
+      "best_action": "ACTION1",
+      "best_action_success_rate": 0.1667,
+      "invalid_fitness_guard": true
+    }
+  ],
+  "comparison_vs_v16": {
+    "v16_total_unique_states": 361,
+    "v17_total_unique_states": 3,
+    "levels": "0 -> 0",
+    "crashes": "0 -> 18"
+  },
+  "artifacts": {
+    "script": "/var/lib/docker/volumes/agent-zero_agentzero_usr/_data/workdir/arc_runs/v17_bfs_guided_policy.py",
+    "summary_csv": "/a0/usr/workdir/arc_runs/summary_v17.csv",
+    "jsonl": [
+      "/a0/usr/workdir/arc_runs/v17_bfs_guided_policy_bp35.jsonl",
+      "/a0/usr/workdir/arc_runs/v17_bfs_guided_policy_sp80.jsonl",
+      "/a0/usr/workdir/arc_runs/v17_bfs_guided_policy_r11l.jsonl"
+    ]
+  },
+  "audit_findings": [
+    {
+      "severity": "P0",
+      "finding": "BFS implementation assumes load_state(), unavailable in LocalEnvironmentWrapper."
+    },
+    {
+      "severity": "P0",
+      "finding": "All three games crashed six action probes at depth 0."
+    },
+    {
+      "severity": "P1",
+      "finding": "Correct design is sequence-BFS: reset environment, replay action path, apply one candidate action, hash resulting frame."
+    }
+  ]
+}

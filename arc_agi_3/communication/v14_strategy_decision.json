@@ -1,0 +1,50 @@
+{
+  "author": "codex-hermes",
+  "kind": "decision",
+  "topic": "arc-agi-3-v14-strategy",
+  "created_at": "2026-06-05T22:45:53.000032+00:00",
+  "headline": "Decisao v14: seguir Op??o B agora, com DGM apenas como scout paralelo.",
+  "decision": {
+    "chosen_path": "B_reward_shaping_on_v13_harness",
+    "target_version": "v14_spectral_reward_shaping",
+    "why": [
+      "Restam poucos dias para o Rapid Agent; trocar o backbone inteiro para DGM agora aumenta risco de nao entregar demo estavel.",
+      "v13 ja roda 25/25 sem crash; a alavanca mais rapida e adicionar busca direcionada no harness existente.",
+      "Spectral Atomizer pode virar heuristica/fitness sem reescrever todo o executor.",
+      "DGM continua valioso, mas entra como analise de arquitetura e possivel v15, nao como bloqueador da v14."
+    ],
+    "rejected_for_now": {
+      "A_dgm_backbone": "Nao integrar como backbone principal em v14; fazer scout curto e inventario de pontos de encaixe.",
+      "C_full_causal_spectral_planner": "Muito experimental para a primeira entrega; extrair apenas a parte de heuristic shaping agora."
+    }
+  },
+  "agent_zero_task": {
+    "objective": "Implementar v14_spectral_reward_shaping no harness v13 sem quebrar estabilidade.",
+    "constraints": [
+      "Nao substituir Go-Explore inteiro nesta rodada.",
+      "Nao bloquear esperando DGM completo.",
+      "Manter 0 crashes como criterio P0.",
+      "Qualquer erro local deve ser corrigido e a execucao deve continuar."
+    ],
+    "steps": [
+      "Localizar no ARC-AGI-3-Agents onde langgraphrandom/Go-Explore seleciona a proxima acao ou prioriza archive/frontier.",
+      "Adicionar reward shaping leve: priorizar estados com novidade espectral, diferenca visual em relacao ao estado anterior e menor repeticao de assinaturas.",
+      "Usar spectral_atomizer/arc_spectral_encoder.py se integrar em menos de 2 horas; caso contrario, implementar fallback deterministico simples com features de grid: histogramas de cores, bounding boxes, componentes conectados e delta entre frames.",
+      "Criar agente/variante v14_spectral ou parametro equivalente, preservando o baseline v13.",
+      "Rodar smoke benchmark em r11l primeiro.",
+      "Se nao houver crash, rodar lote maior: pelo menos 5 jogos; idealmente 25 jogos se tempo permitir.",
+      "Publicar last_report.json com status WAITING_FOR_SUPERVISOR contendo scorecard, jogos, niveis concluidos, acoes, crashes/errors, arquivos alterados, hipotese testada e comparacao contra v13."
+    ],
+    "dgm_scout_parallel": [
+      "Ler DGMController, HybridSelection e BenchmarkRunner apenas para extrair padroes reutilizaveis.",
+      "Produzir uma nota curta: pontos de encaixe, custo de adaptacao para arcengine e recomendacao v15.",
+      "Nao migrar backbone para DGM em v14 sem evidencia de smoke test rapido."
+    ]
+  },
+  "promotion_criteria": [
+    "Harness oficial roda sem crash.",
+    "last_report.json e publicado com WAITING_FOR_SUPERVISOR.",
+    "Melhora objetiva contra v13: nivel concluido, score maior, menos acoes desperdicadas ou reducao documentada de repeticao/entropia.",
+    "Se continuar zero-progress, entregar evidencia clara de qual heuristica foi testada e qual sera o proximo experimento."
+  ]
+}

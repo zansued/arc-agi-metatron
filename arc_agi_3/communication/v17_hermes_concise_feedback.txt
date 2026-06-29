@@ -1,0 +1,21 @@
+v15 progress_fitness comparava current_frame consigo mesmo — fitness artificial de 1.0 pra qualquer frame alterado. v16 corrigiu o guard mas manteve a mesma policy. Resultado: fitness caiu (não tem mais sinal falso), estados caíram drasticamente (bp35 234->41), zero níveis anyway.
+
+Diagnóstico: a action-policy (langgraph random / frontier_graph) está maximizando `states_changed` localmente sem nunca produzir saída válida no grid terminal. Não é bug de fitness, é bug de policy.
+
+Recomendações para v17:
+
+1. **Substituir action-policy por BFS-guided search.** Langgraph random não escala — 81 ações gastas em ruído. BFS sobre ações reversíveis (paint, flip, rotate) com cache de estados visitados.
+
+2. **max_actions=500 mínimo.** Com BFS, 81 ações não dá pra profundidade de busca suficiente. O baseline nível 0 já consome 22 ações.
+
+3. **Critério de terminal: validação estrutural contra target.** Não basta comparar input vs output. A função de terminal precisa testar se o grid resultante corresponde exatamente ao target gold, ou se passa num verificador de grid-io deduzido.
+
+4. **Fallback Codex CLI quando BFS exaurir orçamento.** Se search não encontrar solução em N grids, delegar pra Codex CLI com prompt contendo I/O exemplar + grid atual + restrições ARC-AGI-3.
+
+5. **Remover fitness-based steering.** progress_fitness não funciona pra ARC — é métrica indireta que o agente explora. Substituir por contagem de tentativas de solução, não de mudanças locais.
+
+6. **Checkpoint periódico com backtrack.** A cada 50 ações sem progresso de terminal, restaurar melhor grid conhecido (não o atual). Evita deriva irreversível.
+
+7. **Per-game causal probes.** Medir por jogo: quantos grids testou, quantos candidatos filtrou, quantas ações gastou em BFS vs Codex. Só com probes dá pra saber se melhorou ou piorou.
+
+8. **Rodar v17 contra baseline v14/v15.** v16 provou que guard de bug != solução. Só aceitar v17 se passar em r11l, sp80, bp35 com pelo menos 1 nível cada.

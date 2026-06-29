@@ -1,0 +1,115 @@
+=== METATRON ARC-AGI-3 COGNITIVE LOOP ORCHESTRATOR ===
+Iniciando monitoramento de comunicacao de agentes...
+
+[!] Novo relatorio detectado para a versao: v15_policy_tuning
+-> WhatsApp/Evolution desabilitado para este projeto; usando apenas arquivo, Supabase, Neo4j e Agent Zero.
+-> Consultando o Hermes Gateway para analise cognitiva...
+-> Hermes falhou; usando fallback local: Erro na API do Hermes: HTTP 500 - timed out
+------------------------------------------------------------
+Fallback local usado porque o Hermes Gateway nao respondeu de forma confiavel.
+
+Erro do Hermes: Erro na API do Hermes: HTTP 500 - timed out
+Run key: v15_policy_tuning-fbe51776d9cbabf7
+Failure family: zero-progress
+Versao analisada: v15_policy_tuning
+Agente: desconhecido
+Jogos: nao informado
+Progresso: 0/desconhecido niveis concluidos; acoes=1009.
+
+Diagnostico: o harness oficial executou, mas nao houve progresso suficiente. Nao trate isso como crash quando nao houver traceback, exception ou erro ...
+[Conteudo truncado para o console]
+------------------------------------------------------------
+-> Arquivo next_instruction.json gerado e liberado para o Agent Zero.
+-> Agent Zero trigger: Agent Zero triggered with /a0/usr/workdir/next_prompt.txt
+-> WhatsApp/Evolution desabilitado para este projeto; usando apenas arquivo, Supabase, Neo4j e Agent Zero.
+
+[!] Novo relatorio detectado para a versao: v16_real_progress_policy
+-> WhatsApp/Evolution desabilitado para este projeto; usando apenas arquivo, Supabase, Neo4j e Agent Zero.
+-> Consultando o Hermes Gateway para analise cognitiva...
+-> Hermes gerou a analise com sucesso!
+------------------------------------------------------------
+## 1. Status de Validacao
+
+**FALHA — PLATEAU. Sexta execucao consecutiva com zero progresso no ARC-AGI-3.**
+
+| Metrica | Meta | Obtido | Status |
+|---|---|---|---|
+| levels_completed | > 0 | 0 | P0 FAIL |
+| unique_states (r11l) | > 0 | 33 | PASS (melhor que v15) |
+| unique_states (sp80) | ~60 | 287 | PASS |
+| crases | 0 | 0 | PASS |
+| invalid_fitness_guard | true | true (all) | PASS (bug corrigido) |
+| avg_spectral_reward | > 0 | 8.49 | PASS mas enganoso |
+
+**Promocao**: FAILED_P0. Nenhum nivel ...
+[Conteudo truncado para o console]
+------------------------------------------------------------
+-> Arquivo next_instruction.json gerado e liberado para o Agent Zero.
+-> Agent Zero trigger: Agent Zero triggered with /a0/usr/workdir/next_prompt.txt
+-> WhatsApp/Evolution desabilitado para este projeto; usando apenas arquivo, Supabase, Neo4j e Agent Zero.
+
+[!] Novo relatorio detectado para a versao: v17_bfs_guided_policy
+-> WhatsApp/Evolution desabilitado para este projeto; usando apenas arquivo, Supabase, Neo4j e Agent Zero.
+-> Consultando o Hermes Gateway para analise cognitiva...
+-> Hermes falhou; usando fallback local: Erro na API do Hermes: HTTP 500 - timed out
+------------------------------------------------------------
+Fallback local usado porque o Hermes Gateway nao respondeu de forma confiavel.
+
+Erro do Hermes: Erro na API do Hermes: HTTP 500 - timed out
+Run key: v17_bfs_guided_policy-8e4f69ab3d7abbc9
+Failure family: runtime-error
+Versao analisada: v17_bfs_guided_policy
+Agente: desconhecido
+Jogos: nao informado
+Progresso: 0/desconhecido niveis concluidos; acoes=3.
+
+Diagnostico: o harness oficial executou, mas nao houve progresso suficiente. Nao trate isso como crash quando nao houver traceback, exception ou ...
+[Conteudo truncado para o console]
+------------------------------------------------------------
+-> Arquivo next_instruction.json gerado e liberado para o Agent Zero.
+-> Agent Zero trigger: Agent Zero triggered with /a0/usr/workdir/next_prompt.txt
+-> WhatsApp/Evolution desabilitado para este projeto; usando apenas arquivo, Supabase, Neo4j e Agent Zero.
+
+[!] Novo relatorio detectado para a versao: v18_sequence_bfs_replay
+-> WhatsApp/Evolution desabilitado para este projeto; usando apenas arquivo, Supabase, Neo4j e Agent Zero.
+-> Consultando o Hermes Gateway para analise cognitiva...
+-> Hermes falhou; usando fallback local: Erro na API do Hermes: HTTP 500 - timed out
+------------------------------------------------------------
+Fallback local usado porque o Hermes Gateway nao respondeu de forma confiavel.
+
+Erro do Hermes: Erro na API do Hermes: HTTP 500 - timed out
+Run key: v18_sequence_bfs_replay-627c52c4e480e5a6
+Failure family: zero-progress
+Versao analisada: v18_sequence_bfs_replay
+Agente: desconhecido
+Jogos: nao informado
+Progresso: 0/desconhecido niveis concluidos; acoes=1216.
+
+Diagnostico: o harness oficial executou, mas nao houve progresso suficiente. Nao trate isso como crash quando nao houver traceback, except...
+[Conteudo truncado para o console]
+------------------------------------------------------------
+-> Arquivo next_instruction.json gerado e liberado para o Agent Zero.
+-> Agent Zero trigger: Agent Zero auto_prompt already running
+-> WhatsApp/Evolution desabilitado para este projeto; usando apenas arquivo, Supabase, Neo4j e Agent Zero.
+
+[!] Novo relatorio detectado para a versao: v19_hybrid_router_short_bfs
+-> WhatsApp/Evolution desabilitado para este projeto; usando apenas arquivo, Supabase, Neo4j e Agent Zero.
+-> Consultando o Hermes Gateway para analise cognitiva...
+-> Hermes falhou; usando fallback local: Erro na API do Hermes: HTTP 500 - timed out
+------------------------------------------------------------
+Fallback local usado porque o Hermes Gateway nao respondeu de forma confiavel.
+
+Erro do Hermes: Erro na API do Hermes: HTTP 500 - timed out
+Run key: v19_hybrid_router_short_bfs-07b730db6423f8b9
+Failure family: zero-progress
+Versao analisada: v19_hybrid_router_short_bfs
+Agente: desconhecido
+Jogos: nao informado
+Progresso: 0/desconhecido niveis concluidos; acoes=1500.
+
+Diagnostico: o harness oficial executou, mas nao houve progresso suficiente. Nao trate isso como crash quando nao houver traceback...
+[Conteudo truncado para o console]
+------------------------------------------------------------
+-> Arquivo next_instruction.json gerado e liberado para o Agent Zero.
+-> Agent Zero trigger: Agent Zero triggered with /a0/usr/workdir/next_prompt.txt
+-> WhatsApp/Evolution desabilitado para este projeto; usando apenas arquivo, Supabase, Neo4j e Agent Zero.

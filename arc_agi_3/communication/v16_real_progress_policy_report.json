@@ -1,0 +1,104 @@
+{
+  "status": "WAITING_FOR_SUPERVISOR",
+  "version": "v16_real_progress_policy",
+  "benchmark": "arc-agi-3",
+  "created_at": "2026-06-06T04:59:12.100526+00:00",
+  "summary": {
+    "status": "NEEDS_AUDIT",
+    "score": 0.0,
+    "total_environments_completed": 0,
+    "total_environments": 3,
+    "total_levels_completed": 0,
+    "total_actions": 626,
+    "total_unique_states": 361,
+    "max_unique_states": 287,
+    "crashes_latest_per_game": 0,
+    "avg_spectral_reward": 8.4914,
+    "promotion_status": "FAILED_P0",
+    "invalid_fitness_guard_all": true,
+    "diagnosis": "v16 fixed the self-referential progress_fitness bug and ran without crashes, but still completed zero levels. It improved r11l unique_states vs v15 but regressed bp35/sp80 exploration, indicating action-policy overexploitation without terminal progress signal."
+  },
+  "results": [
+    {
+      "game": "bp35",
+      "levels_completed": 0,
+      "unique_states": 41,
+      "zero_delta_rate": 0.0,
+      "crashes": 0,
+      "archive_size": 41,
+      "steps": 87,
+      "avg_spectral_reward": 10.9897,
+      "max_spectral_reward": 13.493,
+      "spectral_weight": 0.5,
+      "best_action": "ACTION7",
+      "best_action_success_rate": 0.9855072463768116,
+      "invalid_fitness_guard": true
+    },
+    {
+      "game": "sp80",
+      "levels_completed": 0,
+      "unique_states": 287,
+      "zero_delta_rate": 0.0,
+      "crashes": 0,
+      "archive_size": 287,
+      "steps": 474,
+      "avg_spectral_reward": 9.6006,
+      "max_spectral_reward": 10.9556,
+      "spectral_weight": 0.5,
+      "best_action": "ACTION1",
+      "best_action_success_rate": 0.9887640449438202,
+      "invalid_fitness_guard": true
+    },
+    {
+      "game": "r11l",
+      "levels_completed": 0,
+      "unique_states": 33,
+      "zero_delta_rate": 0.0,
+      "crashes": 0,
+      "archive_size": 33,
+      "steps": 65,
+      "avg_spectral_reward": 4.8838,
+      "max_spectral_reward": 6.1284,
+      "spectral_weight": 0.5,
+      "best_action": "ACTION4",
+      "best_action_success_rate": 0.9791666666666666,
+      "invalid_fitness_guard": true
+    }
+  ],
+  "comparison_vs_v15": {
+    "v15_total_unique_states": 611,
+    "v16_total_unique_states": 361,
+    "r11l": "improved 19 -> 33 unique states",
+    "sp80": "regressed 358 -> 287 unique states",
+    "bp35": "regressed 234 -> 41 unique states",
+    "levels_completed": "0 -> 0"
+  },
+  "artifacts": {
+    "script": "/var/lib/docker/volumes/agent-zero_agentzero_usr/_data/workdir/arc_runs/v16_real_progress_policy.py",
+    "summary_csv": "/a0/usr/workdir/arc_runs/summary_v16.csv",
+    "jsonl": [
+      "/a0/usr/workdir/arc_runs/v16_real_progress_policy_bp35.jsonl",
+      "/a0/usr/workdir/arc_runs/v16_real_progress_policy_sp80.jsonl",
+      "/a0/usr/workdir/arc_runs/v16_real_progress_policy_r11l.jsonl"
+    ],
+    "run_log": "/var/lib/docker/volumes/agent-zero_agentzero_usr/_data/workdir/arc_runs/v16_real_progress_policy_run.log"
+  },
+  "audit_findings": [
+    {
+      "severity": "P0",
+      "finding": "No levels completed; cannot promote."
+    },
+    {
+      "severity": "P0",
+      "finding": "Bug guard fixed: invalid_fitness_guard true for all tested games."
+    },
+    {
+      "severity": "P1",
+      "finding": "EXPLOIT_RATE 0.85 likely overfits to locally changing actions and collapses broader exploration on bp35/sp80."
+    },
+    {
+      "severity": "P1",
+      "finding": "No terminal-progress signal beyond GameState.WIN; need subgoal/transition curriculum rather than more action success counting."
+    }
+  ]
+}

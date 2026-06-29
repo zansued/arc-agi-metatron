@@ -1,0 +1,117 @@
+{
+  "status": "WAITING_FOR_SUPERVISOR",
+  "version": "v18_sequence_bfs_replay",
+  "benchmark": "arc-agi-3",
+  "created_at": "2026-06-06T13:29:45.330259+00:00",
+  "summary": {
+    "status": "NEEDS_AUDIT",
+    "score": 0.0,
+    "total_environments_completed": 0,
+    "total_environments": 3,
+    "total_levels_completed": 0,
+    "total_actions": 1216,
+    "total_unique_states": 123,
+    "max_unique_states": 70,
+    "crashes_latest_per_game": 0,
+    "promotion_status": "FAILED_P0",
+    "invalid_fitness_guard_all": true,
+    "diagnosis": "v18 fixed v17 runtime error by replacing load_state with reset+replay sequence BFS. It is stable with zero crashes, but replay consumes budget and exploration regressed vs v16/v15; no terminal progress."
+  },
+  "results": [
+    {
+      "game": "bp35",
+      "levels_completed": 0,
+      "unique_states": 44,
+      "zero_delta_rate": 0.0,
+      "crashes": 0,
+      "archive_size": 44,
+      "steps": 500,
+      "candidate_probes": 152,
+      "replay_steps": 348,
+      "avg_spectral_reward": 0.0,
+      "max_spectral_reward": 0.0,
+      "spectral_weight": 0.0,
+      "best_action": "ACTION1",
+      "best_action_success_rate": 0.1711,
+      "invalid_fitness_guard": true,
+      "real_progress_events": 0,
+      "bfs_depth_reached": 4,
+      "max_frontier": 20
+    },
+    {
+      "game": "sp80",
+      "levels_completed": 0,
+      "unique_states": 70,
+      "zero_delta_rate": 0.0,
+      "crashes": 0,
+      "archive_size": 70,
+      "steps": 500,
+      "candidate_probes": 173,
+      "replay_steps": 327,
+      "avg_spectral_reward": 0.0,
+      "max_spectral_reward": 0.0,
+      "spectral_weight": 0.0,
+      "best_action": "ACTION1",
+      "best_action_success_rate": 0.1676,
+      "invalid_fitness_guard": true,
+      "real_progress_events": 0,
+      "bfs_depth_reached": 4,
+      "max_frontier": 42
+    },
+    {
+      "game": "r11l",
+      "levels_completed": 0,
+      "unique_states": 9,
+      "zero_delta_rate": 0.0,
+      "crashes": 0,
+      "archive_size": 9,
+      "steps": 216,
+      "candidate_probes": 48,
+      "replay_steps": 168,
+      "avg_spectral_reward": 0.0,
+      "max_spectral_reward": 0.0,
+      "spectral_weight": 0.0,
+      "best_action": "ACTION1",
+      "best_action_success_rate": 0.1667,
+      "invalid_fitness_guard": true,
+      "real_progress_events": 0,
+      "bfs_depth_reached": 8,
+      "max_frontier": 1
+    }
+  ],
+  "comparison": {
+    "v15_total_unique_states": 611,
+    "v16_total_unique_states": 361,
+    "v17_total_unique_states": 3,
+    "v18_total_unique_states": 123,
+    "v18_crashes": "0 versus v17 18",
+    "levels_completed": "still 0"
+  },
+  "artifacts": {
+    "script": "/var/lib/docker/volumes/agent-zero_agentzero_usr/_data/workdir/arc_runs/v18_sequence_bfs_replay.py",
+    "summary_csv": "/a0/usr/workdir/arc_runs/summary_v18.csv",
+    "jsonl": [
+      "/a0/usr/workdir/arc_runs/v18_sequence_bfs_replay_bp35.jsonl",
+      "/a0/usr/workdir/arc_runs/v18_sequence_bfs_replay_sp80.jsonl",
+      "/a0/usr/workdir/arc_runs/v18_sequence_bfs_replay_r11l.jsonl"
+    ]
+  },
+  "audit_findings": [
+    {
+      "severity": "P0",
+      "finding": "No levels completed; cannot promote."
+    },
+    {
+      "severity": "P0",
+      "finding": "v17 load_state bug fixed; v18 has zero crashes."
+    },
+    {
+      "severity": "P1",
+      "finding": "Replay BFS consumes budget in replay_steps: bp35 348, sp80 327, r11l 168."
+    },
+    {
+      "severity": "P1",
+      "finding": "Pure BFS regresses exploration versus v15/v16; next version should be hybrid router: v15/v16 exploration plus replay-safe BFS probes only for short candidate sequences."
+    }
+  ]
+}

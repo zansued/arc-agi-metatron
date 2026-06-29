@@ -1,0 +1,23 @@
+{
+  "author": "codex",
+  "kind": "operational_memory",
+  "topic": "agent-zero-self-update",
+  "created_at": "2026-06-05T22:43:44.103407+00:00",
+  "summary": "Agent Zero self-update can hang if backup_usr=true tries to zip the entire /a0/usr volume.",
+  "root_cause": [
+    "/a0/usr was about 11GB.",
+    "Self-updater entered disk sleep while creating a full usr backup.",
+    "UI stopped listening on port 80, so /api/health returned connection refused.",
+    "Interrupted attempts can leave a0-self-update rollback snapshot stashes that block future attempts."
+  ],
+  "safe_update_rule": "Use --no-backup for Agent Zero self-update unless a selective backup has been prepared.",
+  "safe_commands": [
+    "docker exec agent-zero bash -lc '/opt/venv-a0/bin/python /exe/self_update_manager.py trigger-update main v1.20 --no-backup'",
+    "docker exec agent-zero bash -lc 'supervisorctl restart run_ui'"
+  ],
+  "verify": [
+    "docker ps --filter name=agent-zero shows healthy",
+    "container http://127.0.0.1/api/health returns 200",
+    "https://agentzero.techstorebrasil.com/ returns HTTP 200"
+  ]
+}
